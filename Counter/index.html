@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Counter</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            width: 320px;
+        }
+
+        h2 {
+            color: #333333;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        #count {
+            font-size: 64px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin: 20px 0 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s ease, opacity 0.2s ease;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Main +, -, Reset buttons */
+        .btn-inc {
+            background-color: #2ecc71;
+            color: white;
+            flex: 1;
+            font-size: 20px;
+        }
+
+        .btn-dec {
+            background-color: #e74c3c;
+            color: white;
+            flex: 1;
+            font-size: 20px;
+        }
+
+        .btn-reset {
+            background-color: #95a5a6;
+            color: white;
+            flex: 1;
+        }
+
+        /* Save and Load buttons */
+        .btn-save {
+            background-color: #3498db;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-load {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Counter</h2>
+    <p id="count">0</p>
+
+    <div class="btn-group">
+        <button class="btn-dec" onclick="decreaseCount()">-</button>
+        <button class="btn-reset" onclick="resetCount()">Reset</button>
+        <button class="btn-inc" onclick="increaseCount()">+</button>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn-save" onclick="SaveCount()">Save</button>
+        <button class="btn-load" onclick="loadCount()">Load</button>
+    </div>
+</div>
+
+<script>
+    let count = 0;
+
+    function updateCount(){
+        document.getElementById("count").innerHTML = count;
+    }
+
+    function increaseCount(){
+        count++;
+        updateCount();
+    }
+
+    function decreaseCount(){
+        count--;
+        updateCount();
+    }
+
+    function resetCount(){
+        count = 0;
+        updateCount();
+    }
+
+    function SaveCount(){
+        localStorage.setItem("count", count);
+    }
+
+    function loadCount(){
+        let saved = localStorage.getItem("count");
+        if(saved !== null){
+            count = Number(saved);
+        }
+        updateCount();
+    }
+</script>
+
+</body>
+</html>
